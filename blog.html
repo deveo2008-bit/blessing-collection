@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Splash – Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111;
+      --white: #fff;
+      --light: #f7f6f4;
+      --mid: #777;
+      --border: #e8e8e8;
+      --accent: #c8a96e;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 3rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none; font-size: 0.85rem;
+      color: var(--mid); letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-links a.active {
+      color: var(--black); font-weight: 500;
+      border-bottom: 1.5px solid var(--black);
+      padding-bottom: 2px;
+    }
+
+    .nav-icons { display: flex; gap: 1.2rem; }
+    .nav-icons button { background: none; border: none; font-size: 1.1rem; cursor: pointer; }
+
+    /* ── HERO POST ── */
+    .hero-post {
+      position: relative;
+      height: 78vh; min-height: 480px;
+      overflow: hidden; cursor: pointer;
+    }
+
+    .hero-post img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .hero-post:hover img { transform: scale(1.03); }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.72) 45%, rgba(0,0,0,0.2) 100%);
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 50%; left: 3rem;
+      transform: translateY(-50%);
+      max-width: 500px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(calc(-50% + 24px)); }
+      to   { opacity: 1; transform: translateY(-50%); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.68rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700; color: var(--white);
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+
+    .hero-excerpt {
+      font-size: 0.88rem; line-height: 1.75;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-excerpt + .hero-excerpt { margin-bottom: 1.6rem; }
+
+    .btn-read {
+      display: inline-block;
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 0.6rem 1.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer;
+      transition: all 0.2s; text-decoration: none;
+    }
+    .btn-read:hover {
+      background: var(--white); color: var(--black);
+      border-color: var(--white);
+    }
+
+    /* ── SECTION ── */
+    .section { padding: 4rem 3rem; }
+
+    .section-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700;
+    }
+
+    .link-all {
+      font-size: 0.8rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--mid);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s; padding-bottom: 0.1rem;
+    }
+    .link-all:hover { color: var(--black); border-color: var(--black); }
+
+    /* ── TRENDING GRID ── */
+    .trending-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+
+    .blog-card {
+      cursor: pointer;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .blog-card.visible { opacity: 1; transform: translateY(0); }
+    .blog-card:nth-child(2) { transition-delay: 0.1s; }
+    .blog-card:nth-child(3) { transition-delay: 0.2s; }
+
+    .blog-card-img {
+      position: relative; overflow: hidden;
+    }
+
+    .blog-card-img img {
+      width: 100%; aspect-ratio: 4/3;
+      object-fit: cover; display: block;
+      transition: transform 0.5s ease;
+      filter: grayscale(10%);
+    }
+    .blog-card:hover .blog-card-img img { transform: scale(1.06); }
+
+    .card-tag {
+      position: absolute; top: 0.7rem; left: 0.7rem;
+      background: var(--black); color: var(--white);
+      font-size: 0.62rem; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.2rem 0.55rem;
+    }
+
+    .blog-card-body { padding: 1rem 0 0; }
+
+    .blog-meta {
+      font-size: 0.72rem; color: var(--mid);
+      letter-spacing: 0.08em; margin-bottom: 0.4rem;
+    }
+
+    .blog-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      line-height: 1.3; margin-bottom: 0.5rem;
+      transition: color 0.2s;
+    }
+    .blog-card:hover .blog-title { color: var(--accent); }
+
+    .blog-excerpt {
+      font-size: 0.82rem; line-height: 1.65;
+      color: var(--mid); margin-bottom: 0.8rem;
+    }
+
+    .blog-read-link {
+      font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--black);
+      text-decoration: none; border-bottom: 1px solid var(--black);
+      padding-bottom: 1px; transition: color 0.2s;
+    }
+    .blog-read-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ── FEATURED LIST ── */
+    .featured-section { padding: 0 3rem 5rem; }
+
+    .featured-section .section-header { margin-bottom: 2rem; }
+
+    .featured-list {
+      display: flex; flex-direction: column; gap: 0;
+    }
+
+    .featured-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      opacity: 0; transform: translateX(-16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .featured-item.visible { opacity: 1; transform: translateX(0); }
+    .featured-item:nth-child(2) { transition-delay: 0.1s; }
+    .featured-item:nth-child(3) { transition-delay: 0.2s; }
+    .featured-item:nth-child(4) { transition-delay: 0.3s; }
+
+    .featured-item img {
+      width: 100%; aspect-ratio: 4/3;
+      object-fit: cover; display: block;
+      filter: grayscale(15%);
+      transition: filter 0.3s, transform 0.3s;
+    }
+    .featured-item:hover img { filter: grayscale(0%); transform: scale(1.02); }
+
+    .featured-body { display: flex; flex-direction: column; justify-content: center; }
+
+    .featured-body .blog-meta { margin-bottom: 0.5rem; }
+
+    .featured-body .blog-title { font-size: 1.15rem; margin-bottom: 0.5rem; }
+
+    .featured-body .blog-excerpt { font-size: 0.85rem; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--black);
+      padding: 4rem 3rem;
+      text-align: center;
+    }
+
+    .newsletter .eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .newsletter h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem; color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .newsletter p {
+      font-size: 0.88rem; color: rgba(255,255,255,0.5);
+      margin-bottom: 1.8rem;
+    }
+
+    .newsletter-form {
+      display: flex; justify-content: center;
+      gap: 0; max-width: 440px; margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.05);
+      padding: 0.75rem 1rem; color: var(--white);
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      outline: none;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.35); }
+    .newsletter-form input:focus { border-color: var(--accent); }
+
+    .newsletter-form button {
+      background: var(--accent); color: var(--black);
+      border: none; padding: 0.75rem 1.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .newsletter-form button:hover { background: #d4b97e; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d0d0d; color: rgba(255,255,255,0.3);
+      text-align: center; padding: 1.5rem;
+      font-size: 0.78rem; letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav, .section, .featured-section, .newsletter { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .trending-grid { grid-template-columns: 1fr 1fr; }
+      .hero-content { left: 1.5rem; max-width: 90%; }
+      .nav-links { display: none; }
+      .featured-item { grid-template-columns: 140px 1fr; gap: 1rem; }
+    }
+
+    @media (max-width: 560px) {
+      .trending-grid { grid-template-columns: 1fr; }
+      .featured-item { grid-template-columns: 1fr; }
+      .featured-item img { aspect-ratio: 16/9; }
+    }
+  </style>
+</head>
+<body>
+
+ 
+
+  <!-- HERO POST -->
+  <div class="hero-post">
+    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1400&q=80" alt="Find Your Personal Style"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Style Guide · March 2026</span>
+      <h1 class="hero-title">Find Your Personal Style</h1>
+      <p class="hero-excerpt">Keeping up with the latest fashion trends isn't the key to looking great. It's staying true to your personal style.</p>
+      <p class="hero-excerpt">Personal style is all about playing with fashion to discover which clothes make you feel your best. Start with bold accessories and pops of color and then work on mixing and matching prints and textures.</p>
+      <a href="#" class="btn-read">Read full article</a>
+    </div>
+  </div>
+
+  <!-- TRENDING ARTICLES -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Trending articles</h2>
+      <a href="#" class="link-all">View All →</a>
+    </div>
+    <div class="trending-grid">
+
+      <div class="blog-card">
+        <div class="blog-card-img">
+          <span class="card-tag">Trends</span>
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Summer Trends"/>
+        </div>
+        <div class="blog-card-body">
+          <p class="blog-meta">June 12, 2026 &nbsp;·&nbsp; 4 min read</p>
+          <h3 class="blog-title">The Top Summer Trends You Need Right Now</h3>
+          <p class="blog-excerpt">From airy linens to bold florals, here's everything that's dominating the season's runways and street style scene.</p>
+          <a href="#" class="blog-read-link">Read Article</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-img">
+          <span class="card-tag">Styling</span>
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500&q=80" alt="Capsule Wardrobe"/>
+        </div>
+        <div class="blog-card-body">
+          <p class="blog-meta">May 28, 2026 &nbsp;·&nbsp; 6 min read</p>
+          <h3 class="blog-title">How to Build the Perfect Capsule Wardrobe</h3>
+          <p class="blog-excerpt">A capsule wardrobe isn't about having less — it's about having exactly what you need, in perfect harmony.</p>
+          <a href="#" class="blog-read-link">Read Article</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-img">
+          <span class="card-tag">Accessories</span>
+          <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=80" alt="Accessories Guide"/>
+        </div>
+        <div class="blog-card-body">
+          <p class="blog-meta">May 14, 2026 &nbsp;·&nbsp; 3 min read</p>
+          <h3 class="blog-title">Accessories That Elevate Any Outfit Instantly</h3>
+          <p class="blog-excerpt">The right bag, belt, or pair of sunglasses can take a simple look from ordinary to unforgettable in seconds.</p>
+          <a href="#" class="blog-read-link">Read Article</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURED ARTICLES LIST -->
+  <section class="featured-section">
+    <div class="section-header">
+      <h2 class="section-title">More from the blog</h2>
+      <a href="#" class="link-all">View All →</a>
+    </div>
+    <div class="featured-list">
+
+      <div class="featured-item">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80" alt="Color Blocking"/>
+        <div class="featured-body">
+          <p class="blog-meta">April 30, 2026 &nbsp;·&nbsp; 5 min read &nbsp;·&nbsp; <span style="color:var(--accent)">Color</span></p>
+          <h3 class="blog-title">Color Blocking: The Bold Trend Making a Comeback</h3>
+          <p class="blog-excerpt">Fearless, graphic, and undeniably chic — color blocking is back and it's louder than ever. Here's how to wear it right.</p>
+          <a href="#" class="blog-read-link">Read Article</a>
+        </div>
+      </div>
+
+      <div class="featured-item">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80" alt="Dresses"/>
+        <div class="featured-body">
+          <p class="blog-meta">April 18, 2026 &nbsp;·&nbsp; 4 min read &nbsp;·&nbsp; <span style="color:var(--accent)">Dresses</span></p>
+          <h3 class="blog-title">The Dress Styles That Will Define This Year</h3>
+          <p class="blog-excerpt">From slip dresses to structured maxis, the dress landscape this year is rich, diverse, and endlessly wearable.</p>
+          <a href="#" class="blog-read-link">Read Article</a>
+        </div>
+      </div>
+
+      <div class="featured-item">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=80" alt="Night Out"/>
+        <div class="featured-body">
+          <p class="blog-meta">April 5, 2026 &nbsp;·&nbsp; 3 min read &nbsp;·&nbsp; <span style="color:var(--accent)">Nightwear</span></p>
+          <h3 class="blog-title">What to Wear for a Night Out: The Ultimate Guide</h3>
+          <p class="blog-excerpt">Whether it's dinner, a party, or a late-night event, we've got the perfect outfit formula for every occasion.</p>
+          <a href="#" class="blog-read-link">Read Article</a>
+        </div>
+      </div>
+
+      <div class="featured-item">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="Day to Night"/>
+        <div class="featured-body">
+          <p class="blog-meta">March 22, 2026 &nbsp;·&nbsp; 5 min read &nbsp;·&nbsp; <span style="color:var(--accent)">Styling</span></p>
+          <h3 class="blog-title">Day to Night Dressing: Make One Outfit Work Twice</h3>
+          <p class="blog-excerpt">With a few smart swaps, your daytime look can seamlessly transition into the perfect evening ensemble.</p>
+          <a href="#" class="blog-read-link">Read Article</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <p class="eyebrow">Stay in the loop</p>
+    <h2>Get style tips in your inbox</h2>
+    <p>Join thousands of fashion lovers who get our weekly styling guides and new arrivals delivered directly to them.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address"/>
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>© 2026 Splash. All rights reserved.</footer>
+
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.blog-card, .featured-item');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Newsletter submit
+    document.querySelector('.newsletter-form button').addEventListener('click', () => {
+      const input = document.querySelector('.newsletter-form input');
+      if (input.value.includes('@')) {
+        input.value = '';
+        input.placeholder = '✓ You\'re subscribed!';
+        input.style.color = 'var(--accent)';
+      } else {
+        input.style.borderColor = '#e74c3c';
+        setTimeout(() => input.style.borderColor = '', 1500);
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Splash – About Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111;
+      --white: #fff;
+      --light: #f7f6f4;
+      --mid: #777;
+      --border: #e8e8e8;
+      --accent: #c8a96e;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 3rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none; font-size: 0.85rem;
+      color: var(--mid); letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-links a.active { color: var(--black); font-weight: 500; border-bottom: 1.5px solid var(--black); padding-bottom: 2px; }
+
+    .nav-icons { display: flex; gap: 1.2rem; }
+    .nav-icons button { background: none; border: none; font-size: 1.1rem; cursor: pointer; }
+
+    /* ── PAGE TITLE ── */
+    .page-title {
+      text-align: center;
+      padding: 3rem 2rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+    }
+
+    /* ── ABOUT INTRO ── */
+    .about-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      padding: 4rem 5rem;
+      align-items: start;
+    }
+
+    /* Image collage */
+    .collage {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 0.6rem;
+    }
+
+    .collage-img {
+      width: 100%; object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .collage-img:hover { transform: scale(1.02); }
+
+    .collage-img.tall {
+      grid-row: span 2;
+      aspect-ratio: 3/4;
+    }
+
+    .collage-img.short {
+      aspect-ratio: 4/3;
+    }
+
+    /* Right text */
+    .intro-text {
+      padding-top: 1rem;
+    }
+
+    .intro-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .intro-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; font-weight: 700;
+      line-height: 1.2; margin-bottom: 1.2rem;
+    }
+
+    .intro-text p {
+      font-size: 0.95rem; line-height: 1.8;
+      color: #444; margin-bottom: 1rem;
+    }
+
+    .divider {
+      width: 40px; height: 2px;
+      background: var(--accent);
+      margin: 1.5rem 0;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats {
+      background: var(--black);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 3rem 5rem; gap: 1rem;
+      text-align: center;
+    }
+
+    .stat-item {}
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 900;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.75rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+      margin-top: 0.3rem;
+    }
+
+    /* ── BRAND STORY ── */
+    .brand-story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 520px;
+    }
+
+    .story-text {
+      padding: 4rem 4rem 4rem 5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .story-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem; font-weight: 700;
+      line-height: 1.3; margin-bottom: 1.2rem;
+    }
+
+    .story-text p {
+      font-size: 0.9rem; line-height: 1.85;
+      color: #555; margin-bottom: 0.9rem;
+    }
+
+    .story-img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      filter: grayscale(100%);
+      transition: filter 0.4s;
+    }
+    .story-img:hover { filter: grayscale(0%); }
+
+    /* ── TEAM / FOUNDER ── */
+    .team-section {
+      padding: 5rem;
+      background: var(--light);
+      text-align: center;
+    }
+
+    .team-section .section-label {
+      font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .team-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; margin-bottom: 3rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 860px; margin: 0 auto;
+    }
+
+    .team-card { text-align: center; }
+
+    .team-photo {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover; object-position: top;
+      display: block;
+      filter: grayscale(20%);
+      transition: filter 0.3s, transform 0.3s;
+      margin-bottom: 1rem;
+    }
+    .team-card:hover .team-photo { filter: grayscale(0%); transform: scale(1.02); }
+
+    .team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .team-role {
+      font-size: 0.75rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--mid);
+    }
+
+    /* ── VALUES ── */
+    .values {
+      padding: 5rem;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .value-item {}
+
+    .value-icon {
+      font-size: 1.8rem; margin-bottom: 1rem;
+    }
+
+    .value-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .value-desc {
+      font-size: 0.88rem; line-height: 1.7;
+      color: var(--mid);
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--black);
+      padding: 4rem 5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; color: var(--white);
+      line-height: 1.2;
+    }
+
+    .cta-banner h2 em { font-style: italic; color: var(--accent); }
+
+    .btn-primary {
+      background: var(--accent); color: var(--black);
+      border: none; padding: 0.85rem 2.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #d4b97e; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d0d0d; color: rgba(255,255,255,0.35);
+      text-align: center; padding: 1.5rem;
+      font-size: 0.78rem; letter-spacing: 0.05em;
+    }
+
+    /* ── FADE IN ANIMATION ── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav, .about-intro, .story-text, .stats, .team-section, .values, .cta-banner {
+        padding-left: 1.5rem; padding-right: 1.5rem;
+      }
+      .about-intro { grid-template-columns: 1fr; gap: 2rem; }
+      .brand-story { grid-template-columns: 1fr; }
+      .brand-story .story-img { height: 300px; }
+      .stats { grid-template-columns: repeat(2, 1fr); padding: 2rem 1.5rem; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .values { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+      .cta-banner { flex-direction: column; text-align: center; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE TITLE -->
+  <div class="page-title">
+    <h1>About Us</h1>
+  </div>
+
+  <!-- ABOUT INTRO -->
+  <section class="about-intro">
+
+    <!-- Image Collage -->
+    <div class="collage fade-in">
+      <img class="collage-img tall"
+        src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=500&q=80"
+        alt="Fashion sketch collage"/>
+      <img class="collage-img short"
+        src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&q=80"
+        alt="Model fashion"/>
+      <img class="collage-img short"
+        src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80"
+        alt="Street fashion"/>
+    </div>
+
+    <!-- Text -->
+    <div class="intro-text fade-in">
+      <p class="intro-eyebrow">Who we are</p>
+      <h2>We give the most sophisticating and most beautiful look to our women.</h2>
+      <div class="divider"></div>
+      <p>Our outfits are traditionally made ranging from winter, summer, casual and outing wears. Every piece we create is designed with intention — to make you feel confident, elegant, and effortlessly you.</p>
+      <p>From our first stitch to the final fitting, quality is never compromised. We believe fashion is not just about clothing — it's about telling your story without saying a word.</p>
+    </div>
+
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats fade-in">
+    <div class="stat-item">
+      <div class="stat-num">12K+</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Unique Styles</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Years of Craft</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+  </div>
+
+  <!-- BRAND STORY -->
+  <section class="brand-story">
+    <div class="story-text fade-in">
+      <p class="intro-eyebrow">Our story</p>
+      <h2>A Rising Brand Born from Passion</h2>
+      <p>Splash is a rising brand which came into limelight in 2020 when Tina was awarded the best dressed in the fashion women award. We also have other prizes that weren't a global award.</p>
+      <p>Our founder Harris Ben, an American, started his tailoring journey in Alaska in the year 2005. What began as a small atelier grew into a globally recognised label celebrated for its bold, expressive designs and commitment to craftsmanship.</p>
+      <p>Today, Splash stands as a symbol of modern femininity — fearless, fluid, and forever in style.</p>
+    </div>
+    <img class="story-img"
+      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80"
+      alt="Founder portrait"/>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section fade-in">
+    <p class="section-label">The people behind it</p>
+    <h2>Meet Our Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <img class="team-photo"
+          src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=80"
+          alt="Tina"/>
+        <div class="team-name">Tina Richards</div>
+        <div class="team-role">Creative Director</div>
+      </div>
+      <div class="team-card">
+        <img class="team-photo"
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80"
+          alt="Harris Ben"/>
+        <div class="team-name">Harris Ben</div>
+        <div class="team-role">Founder & Head Tailor</div>
+      </div>
+      <div class="team-card">
+        <img class="team-photo"
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80"
+          alt="Amara"/>
+        <div class="team-name">Amara Cole</div>
+        <div class="team-role">Head of Design</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values fade-in">
+    <div class="value-item">
+      <div class="value-icon">✦</div>
+      <div class="value-title">Quality First</div>
+      <p class="value-desc">Every garment is crafted with the finest materials and undergoes strict quality checks before it reaches you.</p>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">♻</div>
+      <div class="value-title">Sustainable Fashion</div>
+      <p class="value-desc">We're committed to responsible sourcing and reducing our environmental footprint across every collection.</p>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">❤</div>
+      <div class="value-title">Made with Love</div>
+      <p class="value-desc">Behind every piece is a team that genuinely cares — about design, about people, and about making you feel beautiful.</p>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner fade-in">
+    <h2>Ready to make a <em>statement?</em></h2>
+    <button class="btn-primary">Shop the Collection</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>© 2026 Splash. All rights reserved.</footer>
+
+  <script>
+    // Scroll reveal
+    const els = document.querySelectorAll('.fade-in');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    els.forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
